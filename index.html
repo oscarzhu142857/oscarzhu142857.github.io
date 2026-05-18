@@ -6,514 +6,525 @@
   <title>Daoyi Zhu</title>
   <style>
     :root {
+      --ink: #1a1a1a;
+      --muted: #555;
       --accent: #0b5fa5;
-      --accent-soft: #eef4fb;
-      --ink: #1c2530;
-      --muted: #5c6878;
-      --line: #e3e8ee;
-      --bg: #fafbfc;
+      --desk: #d9dce1;
+      --rule: #111;
     }
 
     * { box-sizing: border-box; }
 
+    html, body { margin: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: var(--desk);
       color: var(--ink);
-      background: var(--bg);
-      line-height: 1.65;
-      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 72px;
     }
 
-    .wrap {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 0 24px 80px;
-    }
-
-    /* ---- Header ---- */
-    header {
+    /* ============ HERO ============ */
+    .hero {
+      max-width: 816px;
+      margin: 0 auto 36px;
       display: flex;
       align-items: center;
-      gap: 28px;
-      padding: 56px 0 36px;
-      border-bottom: 1px solid var(--line);
+      gap: 32px;
       flex-wrap: wrap;
     }
 
-    .photo {
-      width: 132px;
-      height: 132px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 22%;
-      border: 4px solid #fff;
-      box-shadow: 0 4px 18px rgba(20, 40, 70, 0.16);
+    .hero-photo {
+      width: 184px;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(20, 35, 60, 0.28);
       flex-shrink: 0;
     }
 
-    .intro h1 {
-      margin: 0 0 4px;
-      font-size: 2rem;
+    .hero-text { flex: 1; min-width: 260px; }
+
+    .hero-text h1 {
+      margin: 0 0 6px;
+      font-size: 2.1rem;
       letter-spacing: -0.5px;
     }
 
-    .intro .role {
-      margin: 0 0 12px;
-      color: var(--accent);
+    .hero-text .role {
+      margin: 0 0 14px;
       font-weight: 600;
+      color: var(--accent);
     }
 
-    .intro p {
+    .hero-text p {
       margin: 0;
-      color: var(--muted);
-      max-width: 560px;
+      line-height: 1.6;
+      color: #2c3642;
     }
 
-    .contact-line {
-      margin-top: 14px;
-      font-size: 0.92rem;
+    .hero-links {
+      margin-top: 16px;
+      font-size: 0.9rem;
     }
 
-    .contact-line a {
+    .hero-links a {
       color: var(--accent);
       text-decoration: none;
-      margin-right: 16px;
+      margin-right: 18px;
       white-space: nowrap;
     }
 
-    .contact-line a:hover { text-decoration: underline; }
+    .hero-links a:hover { text-decoration: underline; }
 
-    /* ---- Sections ---- */
-    section { padding-top: 38px; }
-
-    h2 {
-      font-size: 1.18rem;
-      margin: 0 0 16px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--accent-soft);
-      letter-spacing: 0.2px;
+    /* ============ PAPER ============ */
+    .paper {
+      max-width: 816px;            /* ~8.5in feel */
+      margin: 0 auto;
+      background: #fff;
+      color: #111;
+      padding: 64px 72px 72px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.16), 0 16px 44px rgba(0,0,0,0.22);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 15px;
+      line-height: 1.5;
     }
 
-    p { margin: 0 0 12px; }
-
-    ul {
-      margin: 0 0 12px;
-      padding-left: 20px;
+    /* paper header */
+    .cv-name {
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin: 0 0 4px;
     }
 
-    li { margin-bottom: 6px; }
-
-    a { color: var(--accent); }
-
-    /* ---- CV entry blocks ---- */
-    .entry {
-      margin-bottom: 22px;
+    .cv-contact {
+      text-align: center;
+      font-size: 0.84rem;
+      color: #333;
+      margin: 0 0 26px;
     }
 
-    .entry-head {
+    .cv-contact a { color: #0b5fa5; text-decoration: none; }
+    .cv-contact a:hover { text-decoration: underline; }
+
+    /* section headings */
+    .cv-section { margin-top: 22px; }
+
+    .cv-section > h2 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 0 0 8px;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid var(--rule);
+    }
+
+    /* entry: org / location  +  role / dates */
+    .entry { margin: 10px 0 12px; }
+
+    .entry-row {
       display: flex;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 18px;
+      align-items: baseline;
     }
 
-    .entry-head .title { font-weight: 700; }
-    .entry-head .meta {
-      color: var(--muted);
-      font-size: 0.9rem;
-      white-space: nowrap;
+    .entry-row .org { font-weight: 700; }
+    .entry-row .place { font-style: italic; white-space: nowrap; }
+    .entry-row .role { font-style: italic; }
+    .entry-row .dates { font-style: italic; white-space: nowrap; color: #333; }
+
+    /* bullet lists in paper */
+    .cv-list {
+      list-style: none;
+      margin: 6px 0 6px;
+      padding: 0;
     }
 
-    .entry .sub {
-      color: var(--accent);
-      font-size: 0.95rem;
-      margin: 1px 0 6px;
+    .cv-list > li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 5px;
+      text-align: justify;
     }
 
+    .cv-list > li::before {
+      content: "\25AA";              /* ▪ */
+      position: absolute;
+      left: 2px;
+      top: -0.05em;
+      font-size: 0.8em;
+    }
+
+    .cv-section > p {
+      margin: 6px 0;
+      text-align: justify;
+    }
+
+    /* publications */
     .pub {
-      margin-bottom: 14px;
-      padding-left: 14px;
-      border-left: 3px solid var(--accent-soft);
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 9px;
+      text-align: justify;
     }
 
-    .pub .venue { color: var(--muted); }
-    .pub .status {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border-radius: 4px;
-      padding: 1px 7px;
-      margin-left: 4px;
+    .pub::before {
+      content: "\25AA";
+      position: absolute;
+      left: 2px;
+      font-size: 0.8em;
     }
 
-    /* ---- Skills ---- */
-    .skill-row { margin-bottom: 8px; }
-    .skill-row .label { font-weight: 600; }
+    .pub .venue { font-style: italic; }
+    .pub .status { font-weight: 700; }
 
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 5px;
-    }
-
-    .tag {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 3px 11px;
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
+    /* skills */
+    .skills-grid p { margin: 4px 0; }
+    .skills-grid .label { font-weight: 700; }
 
     footer {
-      margin-top: 56px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.85rem;
+      max-width: 816px;
+      margin: 28px auto 0;
       text-align: center;
+      font-size: 0.82rem;
+      color: #6b7280;
     }
 
-    @media (max-width: 560px) {
-      header { padding-top: 40px; }
-      .intro h1 { font-size: 1.6rem; }
-      .entry-head .meta { white-space: normal; }
+    @media (max-width: 620px) {
+      body { padding: 28px 12px 48px; }
+      .paper { padding: 40px 26px 48px; }
+      .entry-row { flex-direction: column; gap: 0; }
+      .entry-row .place, .entry-row .dates { white-space: normal; }
+      .cv-list > li, .pub, .cv-section > p { text-align: left; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .hero, footer { display: none; }
+      .paper { box-shadow: none; max-width: none; padding: 0; }
     }
   </style>
 </head>
 
 <body>
-<div class="wrap">
 
-  <header>
-    <img class="photo" src="profile.jpg" alt="Daoyi Zhu">
-    <div class="intro">
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <img class="hero-photo" src="profile.jpg" alt="Daoyi Zhu">
+    <div class="hero-text">
       <h1>Daoyi Zhu</h1>
       <p class="role">Ph.D. Student in AI for Health &middot; Washington University in St. Louis</p>
       <p>
-        I am a third-year Ph.D. student in Computer Science at Washington University
-        in St. Louis, advised by Dr. Chenyang Lu. My research focuses on clinical
-        machine learning, health AI, predictive modeling, and human-centered AI systems.
+        I am a third-year Ph.D. student in Computer Science at Washington
+        University in St. Louis, advised by Dr. Chenyang Lu. My research focuses
+        on clinical machine learning, health AI, predictive modeling, and
+        human-centered AI systems.
       </p>
-      <div class="contact-line">
+      <div class="hero-links">
         <a href="mailto:daoyi@wustl.edu">daoyi@wustl.edu</a>
         <a href="tel:+13146146385">(314) 614-6385</a>
         <a href="https://oscarzhu142857.github.io">oscarzhu142857.github.io</a>
       </div>
     </div>
-  </header>
+  </section>
 
-  <section id="about">
-    <h2>About</h2>
-    <p>
-      I work at the intersection of machine learning and clinical care, building
-      models that turn electronic health record data into reliable, real-time
-      decision support. My work spans perioperative risk prediction, oncology
-      readmission modeling, and the safety of large language models in healthcare
-      settings. Across these projects, I care about models that are not only
-      accurate but also well-calibrated, explainable, and ready for clinical
-      deployment.
+  <!-- ===================== CV PAPER ===================== -->
+  <article class="paper">
+
+    <h1 class="cv-name">Daoyi Zhu</h1>
+    <p class="cv-contact">
+      Phone: (314) 614-6385 &nbsp;|&nbsp;
+      Email: <a href="mailto:daoyi@wustl.edu">daoyi@wustl.edu</a> &nbsp;|&nbsp;
+      Website: <a href="https://oscarzhu142857.github.io">oscarzhu142857.github.io</a>
     </p>
-  </section>
 
-  <section id="interests">
-    <h2>Research Interests</h2>
-    <ul>
-      <li>Clinical machine learning and EHR-based predictive modeling</li>
-      <li>Perioperative and intra-operative risk prediction</li>
-      <li>Oncology EHR modeling and multimodal, time-series health AI</li>
-      <li>Large language models and clinical chatbot safety</li>
-      <li>Model calibration, explainability, and clinical deployment</li>
-    </ul>
-  </section>
+    <!-- Education -->
+    <section class="cv-section">
+      <h2>Education</h2>
 
-  <section id="education">
-    <h2>Education</h2>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="title">Washington University in St. Louis</span>
-        <span class="meta">Expected 2028</span>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="org">Washington University in St. Louis</span>
+          <span class="place">St. Louis, MO</span>
+        </div>
+        <div class="entry-row">
+          <span class="role">Ph.D. in Computer Science (AI and Internet of Things for Healthcare) &mdash; Advisor: Dr. Chenyang Lu</span>
+          <span class="dates">Expected 2028</span>
+        </div>
+        <ul class="cv-list">
+          <li>
+            Currently a third-year doctoral student advised by Dr. Chenyang Lu.
+            Research focus: AI for health, clinical machine learning, EHR-based
+            predictive modeling, and real-time health AI systems.
+          </li>
+        </ul>
       </div>
-      <div class="sub">Ph.D. in Computer Science &mdash; AI and Internet of Things for Healthcare</div>
-      <p>
-        Currently a third-year doctoral student advised by Dr. Chenyang Lu. My
-        research focuses on AI for health, clinical machine learning, EHR-based
-        predictive modeling, and real-time health AI systems.
-      </p>
-    </div>
 
-    <div class="entry">
-      <div class="entry-head">
-        <span class="title">Washington University in St. Louis</span>
-        <span class="meta">Aug 2020 &ndash; May 2023</span>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="org">Washington University in St. Louis</span>
+          <span class="place">St. Louis, MO</span>
+        </div>
+        <div class="entry-row">
+          <span class="role">B.S. in Computer Science &mdash; GPA: 3.96/4.00 &mdash; Honors: Dean's List, Dean Select Ph.D. Fellowship</span>
+          <span class="dates">Aug 2020 &ndash; May 2023</span>
+        </div>
       </div>
-      <div class="sub">B.S. in Computer Science</div>
-      <p>
-        Graduated with a GPA of 3.96/4.00. Honors include the Dean's List and the
-        Dean Select Ph.D. Fellowship.
-      </p>
-    </div>
-  </section>
+    </section>
 
-  <section id="publications">
-    <h2>Publications &amp; Manuscripts</h2>
-
-    <div class="pub">
-      Adam Calderon, <strong>Daoyi Zhu</strong>, Nur Hani Zainal, Chenyang Lu,
-      Ellen E. Fitzsimmons-Craft, Denise E. Wilfley, Daniel Eisenberg, Barr Taylor,
-      Michelle G. Newman. &ldquo;Baseline prediction of two-year prevention and
-      remission of anxiety, depression, and eating disorders in college students
-      receiving a digital guided self-help intervention: derivation and external
-      validation of a machine learning algorithm across 26 population-based
-      cohorts.&rdquo;
-      <span class="venue">Submitted to <em>Psychotherapy and Psychosomatics</em>, 2026.</span>
-      <span class="status">Under major revision</span>
-    </div>
-
-    <div class="pub">
-      <strong>Daoyi Zhu</strong>, Bing Xue, Chenyang Lu, Joanna Abraham.
-      &ldquo;A Real-Time Machine Learning Framework for Improved Intra-operative
-      Risk Predictions in Cardiac Surgery Patients.&rdquo;
-      <span class="venue">Submitted to <em>Journal of the American Medical
-      Informatics Association</em>, 2026.</span>
-      <span class="status">Under major revision</span>
-    </div>
-
-    <div class="pub">
-      <strong>Daoyi Zhu</strong>, Hanyang Liu, Bing Xue, Chenyang Lu,
-      Mark Williams, Patricia Litkowski. &ldquo;Predicting Discharge Readiness in
-      Hospitalized Patients with Cancer Using a Machine Learning-Derived Clinical
-      Stability Score.&rdquo;
-      <span class="venue">2026.</span>
-    </div>
-
-    <div class="pub">
-      <strong>Daoyi Zhu</strong>, Bing Xue, Neel Shah, Philip Richard Orrin Payne,
-      Chenyang Lu, Ahmed Sameh Said. &ldquo;Multi-modal prediction of
-      extracorporeal support &mdash; a resource-intensive therapy, utilizing a
-      large national database.&rdquo;
-      <span class="venue">2026.</span>
-    </div>
-  </section>
-
-  <section id="research">
-    <h2>Research Experience</h2>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="title">WashU Cyber Physical System Laboratory</span>
-        <span class="meta">Sep 2021 &ndash; Present</span>
-      </div>
-      <div class="sub">Machine Learning Research Assistant</div>
-      <ul>
+    <!-- Research Interests -->
+    <section class="cv-section">
+      <h2>Research Interests</h2>
+      <ul class="cv-list">
         <li>
-          Developed and maintained machine learning pipelines for clinical risk
-          prediction and ML-assisted handoff support, including feature updates,
-          model reliability checks, SHAP-based explanations, and clinician-facing
-          interpretation materials.
-        </li>
-        <li>
-          Designed a real-time intra-operative risk prediction framework that
-          integrates preoperative variables with dense intra-operative time-series
-          and medication data for cardiac surgery patients, and prepared the JAMIA
-          manuscript and major-revision responses.
-        </li>
-        <li>
-          Built EHR-based machine learning models for oncology discharge readiness
-          using a clinical stability score framework, contributing to cohort
-          construction, feature engineering, validation, calibration, and
-          manuscript preparation.
-        </li>
-        <li>
-          Contributed to a 26-cohort mental health prediction study on two-year
-          prevention and remission of anxiety, depression, and eating disorders,
-          supporting semi-supervised pseudo-labeling for missing outcomes and
-          external validation reporting.
-        </li>
-        <li>
-          Conducted literature review and system design for clinical chatbot
-          safety, including benchmark construction, clinician labeling workflows,
-          retrieval-augmented generation baselines, and guardrail-oriented safety
-          evaluation.
-        </li>
-        <li>
-          Developed pediatric COVID-19 early-warning models using large-scale NIH
-          clinical data, building PySpark data pipelines, comparing ML baselines,
-          and applying SHAP analysis for clinical interpretability.
+          Clinical machine learning; perioperative risk prediction; oncology EHR
+          modeling; multimodal and time-series health AI; LLMs and clinical
+          chatbot safety; model calibration, explainability, and clinical
+          deployment.
         </li>
       </ul>
-    </div>
-  </section>
+    </section>
 
-  <section id="teaching">
-    <h2>Teaching Experience</h2>
-    <div class="entry">
-      <div class="entry-head">
-        <span class="title">Washington University in St. Louis</span>
-        <span class="meta">2025 &ndash; 2026</span>
+    <!-- Publications -->
+    <section class="cv-section">
+      <h2>Publications &amp; Manuscripts</h2>
+
+      <div class="pub">
+        Adam Calderon, <strong>Daoyi Zhu</strong>, Nur Hani Zainal, Chenyang Lu,
+        Ellen E. Fitzsimmons-Craft, Denise E. Wilfley, Daniel Eisenberg, Barr
+        Taylor, Michelle G. Newman. &ldquo;Baseline prediction of two-year
+        prevention and remission of anxiety, depression, and eating disorders in
+        college students receiving a digital guided self-help intervention:
+        derivation and external validation of a machine learning algorithm across
+        26 population-based cohorts.&rdquo; Submitted to
+        <span class="venue">Psychotherapy and Psychosomatics</span>, 2026.
+        <span class="status">Under major revision.</span>
       </div>
-      <div class="sub">Teaching Assistant &mdash; CSE 4109: Introduction to AI for Health</div>
-      <ul>
+
+      <div class="pub">
+        <strong>Daoyi Zhu</strong>, Bing Xue, Chenyang Lu, Joanna Abraham.
+        &ldquo;A Real-Time Machine Learning Framework for Improved Intra-operative
+        Risk Predictions in Cardiac Surgery Patients.&rdquo; Submitted to
+        <span class="venue">Journal of the American Medical Informatics
+        Association</span>, 2026.
+        <span class="status">Under major revision.</span>
+      </div>
+
+      <div class="pub">
+        <strong>Daoyi Zhu</strong>, Hanyang Liu, Bing Xue, Chenyang Lu, Mark
+        Williams, Patricia Litkowski. &ldquo;Predicting Discharge Readiness in
+        Hospitalized Patients with Cancer Using a Machine Learning-Derived
+        Clinical Stability Score.&rdquo; 2026.
+      </div>
+
+      <div class="pub">
+        <strong>Daoyi Zhu</strong>, Bing Xue, Neel Shah, Philip Richard Orrin
+        Payne, Chenyang Lu, Ahmed Sameh Said. &ldquo;Multi-modal prediction of
+        extracorporeal support &mdash; a resource-intensive therapy, utilizing a
+        large national database.&rdquo; 2026.
+      </div>
+    </section>
+
+    <!-- Research Experience -->
+    <section class="cv-section">
+      <h2>Research Experience</h2>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="org">WashU Cyber Physical System Laboratory</span>
+          <span class="place">St. Louis, MO</span>
+        </div>
+        <div class="entry-row">
+          <span class="role">Machine Learning Research Assistant</span>
+          <span class="dates">Sep 2021 &ndash; Present</span>
+        </div>
+        <ul class="cv-list">
+          <li>
+            Developed and maintained machine learning pipelines for clinical risk
+            prediction and ML-assisted handoff support, including feature updates,
+            model reliability checks, SHAP-based explanations, and clinician-facing
+            interpretation materials.
+          </li>
+          <li>
+            Designed a real-time intra-operative risk prediction framework that
+            integrates preoperative variables with dense intra-operative
+            time-series and medication data for cardiac surgery patients; prepared
+            the manuscript and major-revision responses for the JAMIA submission.
+          </li>
+          <li>
+            Built EHR-based machine learning models for oncology discharge
+            readiness using a clinical stability score framework; contributed to
+            cohort construction, feature engineering, validation, calibration and
+            evaluation, and manuscript preparation.
+          </li>
+          <li>
+            Contributed to a 26-cohort mental health prediction study for two-year
+            prevention and remission of anxiety, depression, and eating disorders;
+            supported semi-supervised pseudo-labeling design for missing outcomes
+            and external validation reporting.
+          </li>
+          <li>
+            Conducted literature review and system design for clinical chatbot
+            safety, including benchmark construction, clinician labeling workflows,
+            retrieval-augmented generation baselines, and guardrail-oriented safety
+            evaluation.
+          </li>
+          <li>
+            Developed pediatric COVID-19 early-warning models using large-scale
+            NIH clinical data; built PySpark data pipelines, compared ML baselines,
+            and applied SHAP analysis for clinical interpretability.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Teaching -->
+    <section class="cv-section">
+      <h2>Teaching Experience</h2>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="org">Washington University in St. Louis</span>
+          <span class="place">St. Louis, MO</span>
+        </div>
+        <div class="entry-row">
+          <span class="role">Teaching Assistant, CSE 4109: Introduction to AI for Health</span>
+          <span class="dates">2025 &ndash; 2026</span>
+        </div>
+        <ul class="cv-list">
+          <li>
+            Supported course instruction, student learning, project discussions,
+            and course communication for an AI and machine learning healthcare
+            course.
+          </li>
+          <li>Delivered a guest lecture in CSE 4109 on AI for Health topics.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Presentations -->
+    <section class="cv-section">
+      <h2>Presentations &amp; Research Activities</h2>
+      <ul class="cv-list">
         <li>
-          Supported course instruction, student learning, project discussions, and
-          course communication for an AI and machine learning course in healthcare.
+          Presented &ldquo;Multi-modal prediction of extracorporeal support &mdash;
+          a resource-intensive therapy, utilizing a large national database&rdquo;
+          at the AMIA October Journal Club Webinar.
         </li>
-        <li>Delivered a guest lecture in CSE 4109 on AI for Health topics.</li>
+        <li>
+          Generated preliminary machine learning results for Prof. Denise
+          Wilfley's NIH proposal, &ldquo;Optimizing Scalable Mental Health Services
+          on College Campuses.&rdquo;
+        </li>
+        <li>
+          Conducted a substantial literature survey on clinical chatbots and AI
+          chatbot safety to support mental-health chatbot research planning.
+        </li>
       </ul>
-    </div>
-  </section>
+    </section>
 
-  <section id="activities">
-    <h2>Presentations &amp; Research Activities</h2>
-    <ul>
-      <li>
-        Presented &ldquo;Multi-modal prediction of extracorporeal support &mdash;
-        a resource-intensive therapy, utilizing a large national database&rdquo; at
-        the AMIA October Journal Club Webinar.
-      </li>
-      <li>
-        Generated preliminary machine learning results for Prof. Denise Wilfley's
-        NIH proposal, &ldquo;Optimizing Scalable Mental Health Services on College
-        Campuses.&rdquo;
-      </li>
-      <li>
-        Conducted a substantial literature survey on clinical chatbots and AI
-        chatbot safety to support mental-health chatbot research planning.
-      </li>
-    </ul>
-  </section>
+    <!-- Professional Experience -->
+    <section class="cv-section">
+      <h2>Professional Experience</h2>
 
-  <section id="experience">
-    <h2>Professional Experience</h2>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="title">Got Sure</span>
-        <span class="meta">Jun 2022 &ndash; Aug 2022</span>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="org">Got Sure</span>
+          <span class="place">Remote</span>
+        </div>
+        <div class="entry-row">
+          <span class="role">Software Development Engineer Intern</span>
+          <span class="dates">Jun 2022 &ndash; Aug 2022</span>
+        </div>
+        <ul class="cv-list">
+          <li>
+            Built a customer-facing SaaS insurance website using React, React
+            Router, and Ant Design; refactored class components into React Hooks
+            and improved page navigation and maintainability.
+          </li>
+          <li>
+            Designed and formalized a MySQL database for insurance order tracking
+            and deployed application components on AWS EC2.
+          </li>
+        </ul>
       </div>
-      <div class="sub">Software Development Engineer Intern &mdash; Remote</div>
-      <ul>
-        <li>
-          Built a customer-facing SaaS insurance website using React, React Router,
-          and Ant Design, refactoring class components into React Hooks and
-          improving page navigation and maintainability.
-        </li>
-        <li>
-          Designed and formalized a MySQL database for insurance order tracking and
-          deployed application components on AWS EC2.
-        </li>
+
+      <div class="entry">
+        <div class="entry-row">
+          <span class="org">Darwin et al</span>
+          <span class="place">Remote</span>
+        </div>
+        <div class="entry-row">
+          <span class="role">Software Engineer Intern</span>
+          <span class="dates">Nov 2021 &ndash; Jan 2022</span>
+        </div>
+        <ul class="cv-list">
+          <li>
+            Developed React and Ionic web application features for medical
+            researchers, including discussion posts, reusable profile and project
+            components, project search, and autocomplete functionality.
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-row">
+          <span class="org">Bank of China International</span>
+          <span class="place">Wuhan, China</span>
+        </div>
+        <div class="entry-row">
+          <span class="role">Summer Intern</span>
+          <span class="dates">Jun 2020 &ndash; Jul 2020</span>
+        </div>
+        <ul class="cv-list">
+          <li>
+            Collected and analyzed historical Chinese A-share healthcare-sector
+            stock data; evaluated a quantitative trading strategy using Python and
+            reported findings in monthly group meetings.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="cv-section">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <p><span class="label">Programming Languages:</span>
+          Python, R, SQL, Java, C/C++, JavaScript, HTML/CSS</p>
+        <p><span class="label">Machine Learning &amp; Statistics:</span>
+          scikit-learn, PyTorch, TensorFlow, XGBoost, LightGBM, CatBoost, SHAP,
+          calibration analysis, decision-curve analysis</p>
+        <p><span class="label">Data &amp; Clinical Informatics:</span>
+          pandas, NumPy, Matplotlib, PySpark, EHR data processing, EPIC-derived
+          data, large-scale clinical data pipelines</p>
+        <p><span class="label">LLM/NLP &amp; Software:</span>
+          RAG, prompt engineering, local LLM deployment, Flask, React, Git,
+          Docker, Linux, AWS, MySQL, PostgreSQL</p>
+      </div>
+    </section>
+
+    <!-- Awards -->
+    <section class="cv-section">
+      <h2>Awards &amp; Honors</h2>
+      <ul class="cv-list">
+        <li>Dean Select Ph.D. Fellowship, Washington University in St. Louis</li>
+        <li>Dean's List, Washington University in St. Louis</li>
+        <li>Finalist (Senior Group), American Computer Science League, 2019</li>
+        <li>National Championship, National Economics Challenge, 2019</li>
+        <li>Finalist (Asian Region), Wharton Global High School Investment Competition, 2019</li>
+        <li>Silver Medal, Canadian Mathematics Competition, 2018</li>
       </ul>
-    </div>
+    </section>
 
-    <div class="entry">
-      <div class="entry-head">
-        <span class="title">Darwin et al</span>
-        <span class="meta">Nov 2021 &ndash; Jan 2022</span>
-      </div>
-      <div class="sub">Software Engineer Intern &mdash; Remote</div>
-      <ul>
-        <li>
-          Developed React and Ionic web application features for medical
-          researchers, including discussion posts, reusable profile and project
-          components, project search, and autocomplete functionality.
-        </li>
-      </ul>
-    </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="title">Bank of China International</span>
-        <span class="meta">Jun 2020 &ndash; Jul 2020</span>
-      </div>
-      <div class="sub">Summer Intern &mdash; Wuhan, China</div>
-      <ul>
-        <li>
-          Collected and analyzed historical Chinese A-share healthcare-sector stock
-          data, evaluated a quantitative trading strategy using Python, and reported
-          findings in monthly group meetings.
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="skills">
-    <h2>Skills</h2>
-
-    <div class="skill-row">
-      <span class="label">Programming Languages</span>
-      <div class="tags">
-        <span class="tag">Python</span><span class="tag">R</span>
-        <span class="tag">SQL</span><span class="tag">Java</span>
-        <span class="tag">C/C++</span><span class="tag">JavaScript</span>
-        <span class="tag">HTML/CSS</span>
-      </div>
-    </div>
-
-    <div class="skill-row">
-      <span class="label">Machine Learning &amp; Statistics</span>
-      <div class="tags">
-        <span class="tag">scikit-learn</span><span class="tag">PyTorch</span>
-        <span class="tag">TensorFlow</span><span class="tag">XGBoost</span>
-        <span class="tag">LightGBM</span><span class="tag">CatBoost</span>
-        <span class="tag">SHAP</span><span class="tag">Calibration analysis</span>
-        <span class="tag">Decision-curve analysis</span>
-      </div>
-    </div>
-
-    <div class="skill-row">
-      <span class="label">Data &amp; Clinical Informatics</span>
-      <div class="tags">
-        <span class="tag">pandas</span><span class="tag">NumPy</span>
-        <span class="tag">Matplotlib</span><span class="tag">PySpark</span>
-        <span class="tag">EHR data processing</span>
-        <span class="tag">EPIC-derived data</span>
-        <span class="tag">Clinical data pipelines</span>
-      </div>
-    </div>
-
-    <div class="skill-row">
-      <span class="label">LLM/NLP &amp; Software</span>
-      <div class="tags">
-        <span class="tag">RAG</span><span class="tag">Prompt engineering</span>
-        <span class="tag">Local LLM deployment</span><span class="tag">Flask</span>
-        <span class="tag">React</span><span class="tag">Git</span>
-        <span class="tag">Docker</span><span class="tag">Linux</span>
-        <span class="tag">AWS</span><span class="tag">MySQL</span>
-        <span class="tag">PostgreSQL</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="awards">
-    <h2>Awards &amp; Honors</h2>
-    <ul>
-      <li>Dean Select Ph.D. Fellowship, Washington University in St. Louis</li>
-      <li>Dean's List, Washington University in St. Louis</li>
-      <li>Finalist (Senior Group), American Computer Science League, 2019</li>
-      <li>National Championship, National Economics Challenge, 2019</li>
-      <li>Finalist (Asian Region), Wharton Global High School Investment Competition, 2019</li>
-      <li>Silver Medal, Canadian Mathematics Competition, 2018</li>
-    </ul>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>
-      I am always happy to connect about research in AI for health. Reach me by
-      email at <a href="mailto:daoyi@wustl.edu">daoyi@wustl.edu</a> or by phone at
-      (314) 614-6385.
-    </p>
-  </section>
+  </article>
 
   <footer>
     &copy; 2026 Daoyi Zhu &middot; Washington University in St. Louis
   </footer>
 
-</div>
 </body>
 </html>
